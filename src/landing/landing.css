@@ -154,3 +154,10 @@ img { max-width: 100%; }
 .lp-img-item img { width: 120px; height: 90px; object-fit: contain; background: var(--wine-950); border-radius: 12px; display: block; }
 .lp-img-item .lp-row { gap: 10px; }
 .lp-img-item label.lp-link { display: inline !important; color: var(--coral-soft); cursor: pointer; }
+
+/* Fotka autora */
+.lp-photo-img { object-fit: cover; border-style: solid; border-color: var(--wine-600); padding: 0; }
+.lp-admin .lp-photo { width: 96px; height: 96px; font-size: 12px; }
+.lp-crop { position: relative; overflow: hidden; border-radius: 50%; touch-action: none; cursor: grab; background: var(--wine-950); box-shadow: 0 0 0 2px var(--coral); }
+.lp-crop img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; pointer-events: none; }
+.lp-form input[type=range] { width: 240px; padding: 0; accent-color: var(--coral); }

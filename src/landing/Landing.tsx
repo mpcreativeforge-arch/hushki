@@ -5,6 +5,7 @@ import { setLang, t, useLang } from '../lib/i18n';
 import { PRICE_MONTH, PRICE_YEAR } from '../lib/premium';
 import { COPYRIGHT_YEAR, INFO_EMAIL, OPERATOR, SUPPORT_EMAIL, operatorAddress, privacySections, privacyUpdated } from '../data/privacy';
 import { BlogAdmin, BlogList, BlogPost, BlogTeaser } from './Blog';
+import { AuthorPhoto } from './AuthorPhoto';
 
 const APP = '/';
 const IMG = '/o-aplikaci/img/';
@@ -176,8 +177,7 @@ function Home() {
       <section className="lp-sec" id="o-nas">
         <h2>{t('O nás', 'About us')}</h2>
         <div className="lp-about">
-          {/* TODO: Petrova fotka → public/o-aplikaci/img/petr.webp */}
-          <div className="lp-photo" aria-label={t('Místo pro fotku', 'Photo placeholder')}>{t('Fotka autora', 'Author photo')}</div>
+          <AuthorPhoto />
           <div className="lp-story">
             <p>{t('S manželkou si píšeme hlavně přes iMessage, občas přes WhatsApp. Jako u většiny párů se tam mísí všechno, co zrovna řešíme v běžném dni. Když jsem jí chtěl napsat něco osobnějšího a pikantnějšího, nechtěl jsem, aby to zapadlo mezi všední zprávy. A ještě méně jsem chtěl, aby taková zpráva dorazila v nevhodnou chvíli.',
               'My wife and I text mostly over iMessage, sometimes WhatsApp. Like most couples, everything we deal with day to day ends up there. When I wanted to write her something more personal and a little spicy, I didn’t want it to get lost among everyday messages. And even less did I want it to arrive at the wrong moment.')}</p>
