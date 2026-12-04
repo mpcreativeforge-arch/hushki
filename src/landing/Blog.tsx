@@ -161,6 +161,18 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
     } catch { setMsg(t('Obrázek se nepodařilo nahrát.', 'Could not upload the image.')); }
     finally { setUploading(false); }
   };
+  /** Obrázky vložené v textu: náhled s tlačítky Odebrat a Vyměnit. */
+  const images = d ? d.body.split(/\n\s*\n/).map((b) => b.trim().match(IMG_RE)?.[0]).filter((x): x is string => !!x) : [];
+  const removeImage = (tag: string) => setD((x) => x && { ...x, body: x.body.split(tag).join('').replace(/\n{3,}/g, '\n\n').trim() });
+  const replaceImage = async (tag: string, file?: File) => {
+    if (!file) return;
+    setUploading(true); setMsg('');
+    try {
+      const url = await uploadImage(file);
+      setD((x) => x && { ...x, body: x.body.split(tag).join(`![](${url})`) });
+    } catch { setMsg(t('Obrázek se nepodařilo nahrát.', 'Could not upload the image.')); }
+    finally { setUploading(false); }
+  };
   const addLink = () => {
     if (!d) return;
     const url = prompt(t('Adresa odkazu (https://…)', 'Link address (https://…)'), 'https://');
@@ -191,6 +203,21 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
         <label>{t('Perex (krátký úvod)', 'Excerpt')}<textarea rows={2} value={d.excerpt} onChange={(e) => set('excerpt', e.target.value)} /></label>
         <label>{t('Text (odstavce odděl prázdným řádkem, „## “ na začátku = nadpis; obrázek a odkaz se vloží tam, kde je kurzor; odkaz na YouTube na samostatném řádku = přehrávač)', 'Text (blank line between paragraphs, “## ” = heading; images and links go where the cursor is; a YouTube link on its own line = video player)')}
           <textarea ref={bodyRef} rows={14} required value={d.body} onChange={(e) => set('body', e.target.value)} /></label>
+        {images.length > 0 && (
+          <div className="lp-imgs">
+            {images.map((tag, i) => (
+              <div key={tag + i} className="lp-img-item">
+                <img src={tag.match(IMG_RE)![2]} alt="" />
+                <div className="lp-row">
+                  <label className="lp-link">{t('Vyměnit', 'Replace')}
+                    <input type="file" accept="image/*" hidden disabled={uploading} onChange={(e) => { replaceImage(tag, e.target.files?.[0]); e.target.value = ''; }} />
+                  </label>
+                  <button type="button" className="lp-link danger" onClick={() => removeImage(tag)}>{t('Odebrat', 'Remove')}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
         <label className="lp-btn ghost lp-upload">
           {uploading ? t('Nahrávám…', 'Uploading…') : t('🖼️ Přidat obrázek', '🖼️ Add image')}
           <input type="file" accept="image/*" hidden disabled={uploading} onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
