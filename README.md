@@ -4,6 +4,19 @@ Soukromé vzkazy pro páry. Webová aplikace (PWA), kterou si uživatel připne 
 
 Jeden z partnerů napíše vzkaz, druhému přijde jen diskrétní upozornění („Máš nový vzkaz 🤫“) a obsah otevře až za svým PINem. Vzkazy jsou šifrované přímo v telefonu, server vidí jen zašifrovaná data.
 
+## Přistávací stránka a blog (hushki.cz/o-aplikaci)
+
+- Samostatná stránka `o-aplikaci/index.html` (kód v `src/landing/`), aplikace na `/` zůstává beze změny. Build ji vytvoří do `dist/o-aplikaci/`.
+- Sekce: úvod, tři problémy, jak to funguje, Zdarma/Premium, O nás, blog, patička (zásady, kontakt, sítě). Čeština i angličtina.
+- Doplnit: Petrova fotka (`public/o-aplikaci/img/petr.webp`, místo v sekci O nás), recenze, odkazy na sítě (`SOCIAL` v `Landing.tsx`).
+- Snímky aplikace se generují z dema: `node scripts/landing-shots.mjs <složka>` (při běžícím `vite preview`).
+
+### Blog
+1. SQL Editor: spustit `supabase/migrations/0014_blog.sql`.
+2. Authentication → Users → Add user: Petrův e-mail, dočasné heslo, zaškrtnout Auto Confirm.
+3. SQL: `insert into public.blog_admins (email) values ('petruv@email.cz');`
+4. Petr se přihlásí na `hushki.cz/o-aplikaci/#admin`, tam píše články a změní si heslo.
+
 ## Finální update (podle Petra)
 
 - **Identita jen HE / SHE**: při prvním spuštění se vybírá jen HE (on) nebo SHE (ona), bez jména. Volba je trvalá, řídí sadu ikon i rozhraní. Nad každým vzkazem je štítek odesílatele HE / SHE.
