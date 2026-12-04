@@ -82,6 +82,13 @@ export async function logout() {
   await sb.auth.signOut();
 }
 
+/** Zapomenuté heslo: e-mail s odkazem vede do aplikace (stejný účet), tam se nastaví nové heslo. */
+export async function resetPassword(email: string) {
+  if (!sb) return;
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
+  if (error) throw error;
+}
+
 export async function changePassword(password: string) {
   if (!sb) return;
   const { error } = await sb.auth.updateUser({ password });

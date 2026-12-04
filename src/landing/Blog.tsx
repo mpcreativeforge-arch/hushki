@@ -1,7 +1,7 @@
 // Blog: náhled na hlavní stránce, seznam článků, článek a správa pro přihlášeného správce (#admin).
 import { useEffect, useState, type FormEvent } from 'react';
 import { getLang, t, useLang } from '../lib/i18n';
-import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, login, logout, savePost, type Draft, type Post } from './blog';
+import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, login, logout, resetPassword, savePost, type Draft, type Post } from './blog';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -81,6 +81,12 @@ function Login({ onIn }: { onIn: (e: string) => void }) {
   const [pass, setPass] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const forgot = async () => {
+    if (!/\S+@\S+/.test(email)) return setErr(t('Nejdřív vyplň e-mail.', 'Fill in your e-mail first.'));
+    setErr('');
+    try { await resetPassword(email); setSent(true); } catch { setErr(t('E-mail se nepodařilo odeslat. Zkus to za chvíli.', 'Could not send the e-mail. Try again shortly.')); }
+  };
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErr('');
     try { onIn(await login(email, pass)); } catch (x) {
@@ -98,6 +104,9 @@ function Login({ onIn }: { onIn: (e: string) => void }) {
         <label>{t('Heslo', 'Password')}<input type="password" required={!blogDemo} value={pass} onChange={(e) => setPass(e.target.value)} autoComplete="current-password" /></label>
         {err && <p className="lp-err">{err}</p>}
         <button className="lp-btn primary" disabled={busy}>{t('Přihlásit', 'Sign in')}</button>
+        {!blogDemo && <p><button type="button" className="lp-link" onClick={forgot}>{t('Zapomenuté heslo?', 'Forgot password?')}</button></p>}
+        {sent && <p className="lp-ok">{t('Poslali jsme ti e-mail s odkazem. Otevře aplikaci Hushki, kde si nastavíš nové heslo. Pak se tady přihlas novým heslem.',
+          'We sent you an e-mail with a link. It opens the Hushki app, where you set a new password. Then sign in here with it.')}</p>}
       </form>
     </section>
   );
