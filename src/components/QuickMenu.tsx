@@ -45,6 +45,9 @@ export function QuickMenu({ onClose, onSettings, onLogout, onLeave, extra }: {
       <button className="settings-item menu-link" onClick={share}><span>{t('Sdílet aplikaci', 'Share the app')}</span><span aria-hidden>↗</span></button>
       {note && <p className="small muted" style={{ margin: '6px 0 0' }}>{note}</p>}
       <button className="settings-item menu-link" onClick={() => setAbout(true)}><span>{t('O aplikaci', 'About')}</span><span aria-hidden>ⓘ</span></button>
+      <a className="settings-item menu-link" href={`${import.meta.env.BASE_URL}o-aplikaci/`} target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'none' }}>
+        <span>{t('Web Hushki a blog', 'Hushki website & blog')}</span><span aria-hidden>↗</span>
+      </a>
       {onSettings && <button className="settings-item menu-link" onClick={onSettings}><span>{t('Nastavení', 'Settings')}</span><span aria-hidden>›</span></button>}
       {onLeave && (!confirmLeave ? (
         <button className="settings-item menu-link" onClick={() => setConfirmLeave(true)}><span>{t('Zrušit tuto místnost', 'Close this room')}</span><span aria-hidden>✕</span></button>
