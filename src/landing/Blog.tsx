@@ -1,7 +1,7 @@
 // Blog: náhled na hlavní stránce, seznam článků, článek a správa pro přihlášeného správce (#admin).
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactElement } from 'react';
 import { getLang, t, useLang } from '../lib/i18n';
-import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, login, logout, resetPassword, savePost, type Draft, type Post } from './blog';
+import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, firstImage, IMG_RE, login, logout, resetPassword, savePost, uploadImage, type Draft, type Post } from './blog';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -16,6 +16,7 @@ function usePosts(all = false) {
 
 const Card = ({ p }: { p: Post }) => (
   <a className="lp-post-card" href={`#blog/${p.slug}`}>
+    {firstImage(p.body) && <img className="lp-post-thumb" src={firstImage(p.body)} alt="" loading="lazy" />}
     <span className="lp-note">{fmt(p.created_at)}</span>
     <h3>{p.title}</h3>
     {p.excerpt && <p>{p.excerpt}</p>}
@@ -46,9 +47,39 @@ export function BlogList() {
   );
 }
 
-/** Text článku: odstavce oddělené prázdným řádkem, řádek začínající „## “ je nadpis. */
+/** Odkazy v odstavci: [text](https://…) nebo holá adresa https://… */
+const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g;
+function Inline({ text }: { text: string }) {
+  const out: (string | ReactElement)[] = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    out.push(text.slice(last, m.index));
+    const href = m[2] ?? m[3];
+    out.push(<a key={m.index} href={href} target="_blank" rel="noopener noreferrer">{m[1] ?? href}</a>);
+    last = m.index! + m[0].length;
+  }
+  out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+/** Samostatný řádek s odkazem na YouTube se zobrazí jako přehrávač. */
+const YT_RE = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})\S*$/;
+
+/** Text článku: odstavce oddělené prázdným řádkem, „## “ = nadpis, ![popis](adresa) = obrázek. */
 const Body = ({ text }: { text: string }) => (
-  <>{text.split(/\n\s*\n/).map((b, i) => (b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>))}</>
+  <>{text.split(/\n\s*\n/).map((raw, i) => {
+    const b = raw.trim();
+    const img = b.match(IMG_RE);
+    if (img) return <img key={i} className="lp-post-img" src={img[2]} alt={img[1]} loading="lazy" />;
+    const yt = b.match(YT_RE);
+    if (yt) return (
+      <div key={i} className="lp-video">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${yt[1]}`} title="YouTube" loading="lazy" allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
+      </div>
+    );
+    return b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}><Inline text={b} /></p>;
+  })}</>
 );
 
 export function BlogPost({ slug }: { slug: string }) {
@@ -117,6 +148,27 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
   const [d, setD] = useState<Draft | null>(null);
   const [msg, setMsg] = useState('');
   const [pw, setPw] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const addImage = async (file?: File) => {
+    if (!file || !d) return;
+    setUploading(true); setMsg('');
+    try {
+      const url = await uploadImage(file);
+      const pos = bodyRef.current?.selectionEnd ?? d.body.length;
+      const tag = `\n\n![](${url})\n\n`;
+      set('body', (d.body.slice(0, pos) + tag + d.body.slice(pos)).replace(/^\n+/, ''));
+    } catch { setMsg(t('Obrázek se nepodařilo nahrát.', 'Could not upload the image.')); }
+    finally { setUploading(false); }
+  };
+  const addLink = () => {
+    if (!d) return;
+    const url = prompt(t('Adresa odkazu (https://…)', 'Link address (https://…)'), 'https://');
+    if (!url || !/^https?:\/\/\S+$/.test(url)) return;
+    const label = prompt(t('Text odkazu', 'Link text'), '') || url;
+    const pos = bodyRef.current?.selectionEnd ?? d.body.length;
+    set('body', d.body.slice(0, pos) + `[${label}](${url})` + d.body.slice(pos));
+  };
   const set = (k: keyof Draft, v: string | boolean) => setD((x) => x && { ...x, [k]: v });
   const save = async (e: FormEvent) => {
     e.preventDefault(); if (!d) return;
@@ -137,8 +189,14 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
       <form onSubmit={save} className="lp-form">
         <label>{t('Nadpis', 'Title')}<input required value={d.title} onChange={(e) => set('title', e.target.value)} /></label>
         <label>{t('Perex (krátký úvod)', 'Excerpt')}<textarea rows={2} value={d.excerpt} onChange={(e) => set('excerpt', e.target.value)} /></label>
-        <label>{t('Text (odstavce odděl prázdným řádkem, „## “ na začátku = nadpis)', 'Text (blank line between paragraphs, “## ” = heading)')}
-          <textarea rows={14} required value={d.body} onChange={(e) => set('body', e.target.value)} /></label>
+        <label>{t('Text (odstavce odděl prázdným řádkem, „## “ na začátku = nadpis; obrázek a odkaz se vloží tam, kde je kurzor; odkaz na YouTube na samostatném řádku = přehrávač)', 'Text (blank line between paragraphs, “## ” = heading; images and links go where the cursor is; a YouTube link on its own line = video player)')}
+          <textarea ref={bodyRef} rows={14} required value={d.body} onChange={(e) => set('body', e.target.value)} /></label>
+        <label className="lp-btn ghost lp-upload">
+          {uploading ? t('Nahrávám…', 'Uploading…') : t('🖼️ Přidat obrázek', '🖼️ Add image')}
+          <input type="file" accept="image/*" hidden disabled={uploading} onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
+        <button type="button" className="lp-btn ghost lp-upload" onClick={addLink}>{t('🔗 Přidat odkaz', '🔗 Add link')}</button>
+        {msg && <p className="lp-err">{msg}</p>}
         <div className="lp-row">
           <label className="lp-inline">{t('Jazyk', 'Language')}
             <select value={d.lang} onChange={(e) => set('lang', e.target.value)}><option value="cs">Čeština</option><option value="en">English</option></select></label>

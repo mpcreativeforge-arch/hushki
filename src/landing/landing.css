@@ -142,3 +142,10 @@ img { max-width: 100%; }
   .lp-photo { width: 220px; height: 220px; }
   .lp-foot-cols { grid-template-columns: 2fr 1fr 1fr 1fr; }
 }
+
+/* Obrázky v blogu */
+.lp-post-thumb { width: calc(100% + 48px); margin: -24px -24px 14px; height: 170px; object-fit: cover; border-radius: 22px 22px 0 0; display: block; }
+.lp-post-img { display: block; width: 100%; height: auto; border-radius: 18px; margin: 18px 0; }
+.lp-upload { width: fit-content; color: var(--cream) !important; font-size: 15px !important; display: inline-flex !important; cursor: pointer; }
+.lp-video { position: relative; aspect-ratio: 16 / 9; margin: 18px 0; border-radius: 18px; overflow: hidden; background: var(--wine-950); }
+.lp-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

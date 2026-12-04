@@ -58,6 +58,28 @@ export async function deletePost(id: string): Promise<void> {
   if (error) throw error;
 }
 
+/** Zmenší fotku (max 1600 px) a nahraje ji; vrátí veřejnou adresu. V demu vrátí data URL. */
+export async function uploadImage(file: File): Promise<string> {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+  // fotky jako JPEG, obrázky s průhledností (PNG, WebP…) jako WebP, ať nemají černé pozadí
+  const type = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/webp';
+  if (!sb) return c.toDataURL(type, 0.8);
+  const blob = await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('img'))), type, 0.85));
+  const ext = blob.type.split('/')[1] ?? 'jpg';
+  const path = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const { error } = await sb.storage.from('blog').upload(path, blob, { contentType: blob.type });
+  if (error) throw error;
+  return sb.storage.from('blog').getPublicUrl(path).data.publicUrl;
+}
+
+/** Obrázek v textu článku je samostatný řádek ve tvaru ![popis](adresa). */
+export const IMG_RE = /^!\[(.*?)\]\((\S+)\)$/;
+export const firstImage = (body: string) => body.split(/\n\s*\n/).map((b) => b.trim().match(IMG_RE)).find(Boolean)?.[2];
+
 // Přihlášení správce ------------------------------------------------------------
 export async function currentAdmin(): Promise<string | null> {
   if (!sb) return localStorage.getItem('hushki.blog-demo-admin');
