@@ -179,11 +179,12 @@ function Home() {
           {/* TODO: Petrova fotka → public/o-aplikaci/img/petr.webp */}
           <div className="lp-photo" aria-label={t('Místo pro fotku', 'Photo placeholder')}>{t('Fotka autora', 'Author photo')}</div>
           <div className="lp-story">
-            <p>{t('S manželkou si píšu hlavně přes iMessage, občas přes WhatsApp. A je tam mix všech témat, prostě všechno, co zrovna řešíme. Když jsem jí chtěl napsat něco pikantnějšího, přišlo mi blbé, aby to bylo hned mezi běžnými věcmi. A když jí něco takového pošlu v nevhodnou dobu, je to taky fail.',
-              'My wife and I text mostly over iMessage, sometimes WhatsApp. It’s a mix of everything, whatever we’re dealing with at the moment. When I wanted to write her something a bit spicier, it felt silly to drop it right between everyday stuff. And sending something like that at the wrong moment is a fail too.')}</p>
-            <p>{t('Tak jsem si řekl: co vymyslet aplikaci, která bude určená jen na tohle téma? A aby v ní šlo poslat přání zamčené heslem. Můžu ho v klidu poslat, a teprve až po mně manželka bude chtít heslo, poznám, že má zájem.',
-              'So I thought: why not make an app just for this? One where you can send a wish locked with a password. I can send it calmly, and only when my wife asks me for the password do I know she’s interested.')}</p>
-            <p>{t('To byla původní myšlenka. Nakonec z ní vzniklo Hushki.', 'That was the original idea. In the end it became Hushki.')}</p>
+            <p>{t('S manželkou si píšeme hlavně přes iMessage, občas přes WhatsApp. Jako u většiny párů se tam mísí všechno, co zrovna řešíme v běžném dni. Když jsem jí chtěl napsat něco osobnějšího a pikantnějšího, nechtěl jsem, aby to zapadlo mezi všední zprávy. A ještě méně jsem chtěl, aby taková zpráva dorazila v nevhodnou chvíli.',
+              'My wife and I text mostly over iMessage, sometimes WhatsApp. Like most couples, everything we deal with day to day ends up there. When I wanted to write her something more personal and a little spicy, I didn’t want it to get lost among everyday messages. And even less did I want it to arrive at the wrong moment.')}</p>
+            <p>{t('Napadlo mě vytvořit aplikaci určenou právě jen pro tohle. Klidné a soukromé místo, kde si dva lidé mohou sdělovat svá přání. Přání se v ní dá poslat zamčené heslem: odešlu ho bez obav, a když si o heslo partnerka řekne, vím, že ji zajímá.',
+              'So I decided to create an app made just for this. A calm, private place where two people can share their wishes. A wish can be sent locked with a password: I send it without worry, and when my wife asks for the password, I know she’s interested.')}</p>
+            <p>{t('Z této myšlenky vzniklo Hushki. Aplikace, která pomáhá párům mluvit o tom, o čem se jinak mluví těžko.',
+              'That idea became Hushki. An app that helps couples talk about the things that are otherwise hard to say.')}</p>
             <p className="lp-sign">Petr Baťa, {t('autor Hushki', 'creator of Hushki')}</p>
           </div>
         </div>
