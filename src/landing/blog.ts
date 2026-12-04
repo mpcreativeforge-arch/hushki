@@ -76,6 +76,21 @@ export async function uploadImage(file: File): Promise<string> {
   return sb.storage.from('blog').getPublicUrl(path).data.publicUrl;
 }
 
+// Fotka autora (sekce O nás) --------------------------------------------------
+const AUTHOR_DEMO = 'hushki.blog-demo-author';
+/** Adresa fotky autora; null = zatím žádná (v demu). */
+export function authorPhotoUrl(): string | null {
+  if (!sb) return localStorage.getItem(AUTHOR_DEMO);
+  return sb.storage.from('blog').getPublicUrl('author.jpg').data.publicUrl + `?v=${localStorage.getItem('hushki.author-v') ?? ''}`;
+}
+export async function saveAuthorPhoto(canvas: HTMLCanvasElement): Promise<void> {
+  if (!sb) { localStorage.setItem(AUTHOR_DEMO, canvas.toDataURL('image/jpeg', 0.85)); return; }
+  const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('img'))), 'image/jpeg', 0.88));
+  const { error } = await sb.storage.from('blog').upload('author.jpg', blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '60' });
+  if (error) throw error;
+  localStorage.setItem('hushki.author-v', Date.now().toString(36));
+}
+
 /** Obrázek v textu článku je samostatný řádek ve tvaru ![popis](adresa). */
 export const IMG_RE = /^!\[(.*?)\]\((\S+)\)$/;
 export const firstImage = (body: string) => body.split(/\n\s*\n/).map((b) => b.trim().match(IMG_RE)).find(Boolean)?.[2];

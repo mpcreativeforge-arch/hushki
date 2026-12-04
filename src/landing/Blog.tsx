@@ -1,6 +1,7 @@
 // Blog: náhled na hlavní stránce, seznam článků, článek a správa pro přihlášeného správce (#admin).
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from 'react';
 import { getLang, t, useLang } from '../lib/i18n';
+import { AuthorPhotoEditor } from './AuthorPhoto';
 import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, firstImage, IMG_RE, login, logout, resetPassword, savePost, uploadImage, type Draft, type Post } from './blog';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -254,6 +255,7 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
           </li>
         ))}
       </ul>
+      <AuthorPhotoEditor />
       {!blogDemo && (
         <form onSubmit={newPw} className="lp-form lp-pw">
           <h3>{t('Změnit heslo', 'Change password')}</h3>
