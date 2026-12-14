@@ -161,3 +161,24 @@ img { max-width: 100%; }
 .lp-crop { position: relative; overflow: hidden; border-radius: 50%; touch-action: none; cursor: grab; background: var(--wine-950); box-shadow: 0 0 0 2px var(--coral); }
 .lp-crop img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; pointer-events: none; }
 .lp-form input[type=range] { width: 240px; padding: 0; accent-color: var(--coral); }
+
+/* Animace řízené rolováním (jen CSS). Bez podpory nebo při vypnutých animacích zůstává statická verze. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-hero { perspective: 1200px; }
+    .lp-hero .lp-phone {
+      animation: lp-tilt linear both; animation-timeline: scroll(root); animation-range: 0 60vh;
+      transform-origin: 50% 100%; will-change: transform;
+    }
+    .lp-hero-text { animation: lp-away linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .lp-sec h2, .lp-card, .lp-step, .lp-plan {
+      animation: lp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes lp-tilt {
+  from { transform: rotateX(22deg) scale(.9); box-shadow: 0 10px 30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(180, 140, 245, .2); }
+  to { transform: none; box-shadow: 0 30px 90px rgba(180, 140, 245, .28), 0 0 0 1px rgba(180, 140, 245, .35); }
+}
+@keyframes lp-away { to { opacity: 0; transform: translateY(-40px) scale(.96); } }
+@keyframes lp-rise { from { opacity: 0; transform: translateY(48px) scale(.96); } }
