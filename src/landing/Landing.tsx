@@ -1,10 +1,11 @@
 // Přistávací stránka hushki.cz/o-aplikaci: úvod, problémy, jak to funguje, Premium, O nás, blog, patička.
 // Podstránky přes # (blog, článek, správa blogu, zásady), texty česky i anglicky přes t().
 import { useEffect, useState } from 'react';
-import { setLang, t, useLang } from '../lib/i18n';
+import { isEn, setLang, t, useLang } from '../lib/i18n';
 import { PRICE_MONTH, PRICE_YEAR } from '../lib/premium';
 import { COPYRIGHT_YEAR, INFO_EMAIL, OPERATOR, SUPPORT_EMAIL, operatorAddress, privacySections, privacyUpdated } from '../data/privacy';
 import { BlogAdmin, BlogList, BlogPost, BlogTeaser } from './Blog';
+import { AuthorPhoto } from './AuthorPhoto';
 
 const APP = '/';
 const IMG = '/o-aplikaci/img/';
@@ -65,7 +66,7 @@ const Cta = ({ small }: { small?: boolean }) => (
 );
 
 const Phone = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="lp-phone"><img src={IMG + src} alt={alt} loading="lazy" width={390} height={844} /></div>
+  <div className="lp-phone"><img src={IMG + (isEn() ? src.replace('.webp', '-en.webp') : src)} alt={alt} loading="lazy" width={390} height={844} /></div>
 );
 
 function Home() {
@@ -176,14 +177,14 @@ function Home() {
       <section className="lp-sec" id="o-nas">
         <h2>{t('O nás', 'About us')}</h2>
         <div className="lp-about">
-          {/* TODO: Petrova fotka → public/o-aplikaci/img/petr.webp */}
-          <div className="lp-photo" aria-label={t('Místo pro fotku', 'Photo placeholder')}>{t('Fotka autora', 'Author photo')}</div>
+          <AuthorPhoto />
           <div className="lp-story">
-            <p>{t('S manželkou si píšu hlavně přes iMessage, občas přes WhatsApp. A je tam mix všech témat, prostě všechno, co zrovna řešíme. Když jsem jí chtěl napsat něco pikantnějšího, přišlo mi blbé, aby to bylo hned mezi běžnými věcmi. A když jí něco takového pošlu v nevhodnou dobu, je to taky fail.',
-              'My wife and I text mostly over iMessage, sometimes WhatsApp. It’s a mix of everything, whatever we’re dealing with at the moment. When I wanted to write her something a bit spicier, it felt silly to drop it right between everyday stuff. And sending something like that at the wrong moment is a fail too.')}</p>
-            <p>{t('Tak jsem si řekl: co vymyslet aplikaci, která bude určená jen na tohle téma? A aby v ní šlo poslat přání zamčené heslem. Můžu ho v klidu poslat, a teprve až po mně manželka bude chtít heslo, poznám, že má zájem.',
-              'So I thought: why not make an app just for this? One where you can send a wish locked with a password. I can send it calmly, and only when my wife asks me for the password do I know she’s interested.')}</p>
-            <p>{t('To byla původní myšlenka. Nakonec z ní vzniklo Hushki.', 'That was the original idea. In the end it became Hushki.')}</p>
+            <p>{t('Dříve jsem pomáhal nevěstám s jejich velkým dnem. Bylo to krásné, ale vždy jen jednorázové. Chtěl jsem vytvořit něco, co lidem pomáhá pravidelně a řeší skutečný problém každý den.',
+              'I used to help brides with their big day. It was beautiful, but always a one-off. I wanted to create something that helps people regularly and solves a real problem every day.')}</p>
+            <p>{t('Začal jsem proto pozorovat lidi kolem sebe, přátele a kamarády. Všiml jsem si, že když páry nemají dost času, začnou se sobě nenápadně vzdalovat. Na to důležité mezi nimi, na blízkost a přání, prostě nezbývá místo.',
+              'So I started watching the people around me, friends and acquaintances. I noticed that when couples don’t have enough time, they quietly start drifting apart. There is simply no room left for what matters between them: closeness and wishes.')}</p>
+            <p>{t('Začal jsem hledat způsob, jak to změnit. Tak vzniklo Hushki: klidné a soukromé místo jen pro dva, které párům pomáhá mluvit o tom, o čem se jinak mluví těžko.',
+              'I started looking for a way to change that. That is how Hushki came about: a calm, private place just for two that helps couples talk about the things that are otherwise hard to say.')}</p>
             <p className="lp-sign">Petr Baťa, {t('autor Hushki', 'creator of Hushki')}</p>
           </div>
         </div>

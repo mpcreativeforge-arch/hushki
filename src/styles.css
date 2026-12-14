@@ -261,6 +261,7 @@ p { margin: 0 0 14px; }
 .chat-list {
   flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 8px;
   display: flex; flex-direction: column; gap: 6px; -webkit-overflow-scrolling: touch;
+  background: url('/chat-bg.webp') 0 0 / 360px repeat;
 }
 .chat-list > .notice { margin-bottom: 8px; }
 
