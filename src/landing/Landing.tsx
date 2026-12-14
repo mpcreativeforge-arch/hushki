@@ -1,7 +1,7 @@
 // Přistávací stránka hushki.cz/o-aplikaci: úvod, problémy, jak to funguje, Premium, O nás, blog, patička.
 // Podstránky přes # (blog, článek, správa blogu, zásady), texty česky i anglicky přes t().
 import { useEffect, useState } from 'react';
-import { setLang, t, useLang } from '../lib/i18n';
+import { isEn, setLang, t, useLang } from '../lib/i18n';
 import { PRICE_MONTH, PRICE_YEAR } from '../lib/premium';
 import { COPYRIGHT_YEAR, INFO_EMAIL, OPERATOR, SUPPORT_EMAIL, operatorAddress, privacySections, privacyUpdated } from '../data/privacy';
 import { BlogAdmin, BlogList, BlogPost, BlogTeaser } from './Blog';
@@ -66,7 +66,7 @@ const Cta = ({ small }: { small?: boolean }) => (
 );
 
 const Phone = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="lp-phone"><img src={IMG + src} alt={alt} loading="lazy" width={390} height={844} /></div>
+  <div className="lp-phone"><img src={IMG + (isEn() ? src.replace('.webp', '-en.webp') : src)} alt={alt} loading="lazy" width={390} height={844} /></div>
 );
 
 function Home() {
