@@ -179,12 +179,12 @@ function Home() {
         <div className="lp-about">
           <AuthorPhoto />
           <div className="lp-story">
-            <p>{t('S manželkou si píšeme hlavně přes iMessage, občas přes WhatsApp. Jako u většiny párů se tam mísí všechno, co zrovna řešíme v běžném dni. Když jsem jí chtěl napsat něco osobnějšího a pikantnějšího, nechtěl jsem, aby to zapadlo mezi všední zprávy. A ještě méně jsem chtěl, aby taková zpráva dorazila v nevhodnou chvíli.',
-              'My wife and I text mostly over iMessage, sometimes WhatsApp. Like most couples, everything we deal with day to day ends up there. When I wanted to write her something more personal and a little spicy, I didn’t want it to get lost among everyday messages. And even less did I want it to arrive at the wrong moment.')}</p>
-            <p>{t('Napadlo mě vytvořit aplikaci určenou právě jen pro tohle. Klidné a soukromé místo, kde si dva lidé mohou sdělovat svá přání. Přání se v ní dá poslat zamčené heslem: odešlu ho bez obav, a když si o heslo partnerka řekne, vím, že ji zajímá.',
-              'So I decided to create an app made just for this. A calm, private place where two people can share their wishes. A wish can be sent locked with a password: I send it without worry, and when my wife asks for the password, I know she’s interested.')}</p>
-            <p>{t('Z této myšlenky vzniklo Hushki. Aplikace, která pomáhá párům mluvit o tom, o čem se jinak mluví těžko.',
-              'That idea became Hushki. An app that helps couples talk about the things that are otherwise hard to say.')}</p>
+            <p>{t('Dříve jsem pomáhal nevěstám s jejich velkým dnem. Bylo to krásné, ale vždy jen jednorázové. Chtěl jsem vytvořit něco, co lidem pomáhá pravidelně a řeší skutečný problém každý den.',
+              'I used to help brides with their big day. It was beautiful, but always a one-off. I wanted to create something that helps people regularly and solves a real problem every day.')}</p>
+            <p>{t('Začal jsem proto pozorovat lidi kolem sebe, přátele a kamarády. Všiml jsem si, že když páry nemají dost času, začnou se sobě nenápadně vzdalovat. Na to důležité mezi nimi, na blízkost a přání, prostě nezbývá místo.',
+              'So I started watching the people around me, friends and acquaintances. I noticed that when couples don’t have enough time, they quietly start drifting apart. There is simply no room left for what matters between them: closeness and wishes.')}</p>
+            <p>{t('Začal jsem hledat způsob, jak to změnit. Tak vzniklo Hushki: klidné a soukromé místo jen pro dva, které párům pomáhá mluvit o tom, o čem se jinak mluví těžko.',
+              'I started looking for a way to change that. That is how Hushki came about: a calm, private place just for two that helps couples talk about the things that are otherwise hard to say.')}</p>
             <p className="lp-sign">Petr Baťa, {t('autor Hushki', 'creator of Hushki')}</p>
           </div>
         </div>
