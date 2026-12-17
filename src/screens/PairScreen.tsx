@@ -27,7 +27,10 @@ const ERRORS = (): Record<string, string> => ({
 });
 
 export function PairScreen({ mode, existing, known, onPaired, onLogout, onBack, invite, onDropInvite }: Props) {
-  const restore = mode === 'restore' && !invite;
+  // „Nemám kód“: místo obnovy založit novou místnost (staré vzkazy zůstanou zamčené)
+  const [fresh, setFresh] = useState(false);
+  const [askFresh, setAskFresh] = useState(false);
+  const restore = mode === 'restore' && !invite && !fresh;
   const [tab, setTab] = useState<'create' | 'join'>(restore || invite ? 'join' : 'create');
   const [shareNote, setShareNote] = useState('');
   const [continuing, setContinuing] = useState(false);
@@ -66,6 +69,12 @@ export function PairScreen({ mode, existing, known, onPaired, onLogout, onBack, 
     } finally { setBusy(false); }
   };
 
+  const [copied, setCopied] = useState(false);
+  const copyCode = async () => {
+    if (!created) return;
+    try { await navigator.clipboard.writeText(created.code); setCopied(true); } catch { setCopied(false); }
+  };
+
   const share = async () => {
     if (!created) return;
     const r = await shareInvite(created.code);
@@ -81,7 +90,8 @@ export function PairScreen({ mode, existing, known, onPaired, onLogout, onBack, 
         <button className="btn primary" style={{ margin: '14px 0 6px' }} onClick={share}>💌 {t('Poslat pozvánku partnerovi', 'Send the invite to your partner')}</button>
         {shareNote && <p className="small muted center" style={{ margin: '4px 0 0' }}>{shareNote}</p>}
         <p className="small muted" style={{ margin: '18px 0 6px' }}>{t('Nebo mu nadiktuj kód, zadá ho přes „Mám kód“:', 'Or read out the code, they enter it via “I have a code”:')}</p>
-        <div className="pair-code" style={{ margin: '0 0 18px' }}>{created.code}</div>
+        <div className="pair-code" style={{ margin: '0 0 8px' }}>{created.code}</div>
+        <button className="btn ghost small" style={{ marginBottom: 14 }} onClick={copyCode}>📋 {copied ? t('Kód zkopírován', 'Code copied') : t('Zkopírovat kód (ulož si ho)', 'Copy code (save it)')}</button>
         <div className="notice" style={{ marginBottom: 18 }}>
           {t('Kód si někam bezpečně ulož. Je to zároveň klíč k vašim vzkazům. Bez něj je na novém telefonu neotevřeš a nikdo (ani my) ho neumí obnovit.', 'Store the code somewhere safe. It is also the key to your messages. Without it you can’t open them on a new phone and nobody (not even us) can recover it.')}
         </div>
@@ -136,6 +146,14 @@ export function PairScreen({ mode, existing, known, onPaired, onLogout, onBack, 
           </label>
           {error && <p className="error">{error}</p>}
           <button className="btn primary" disabled={busy}>{busy ? <span className="spinner" /> : restore ? t('Obnovit klíč', 'Restore key') : t('Připojit se', 'Join')}</button>
+          {restore && !askFresh && <button type="button" className="link-btn" onClick={() => { setAskFresh(true); setError(''); }}>{t('Nemám kód – založit novou místnost', 'I don’t have the code – create a new room')}</button>}
+          {restore && askFresh && (
+            <div className="notice">
+              <p style={{ margin: '0 0 10px' }}>{t('Bez kódu už staré vzkazy nikdo neodemkne (ani my). Založíš novou místnost a partnerovi pošleš novou pozvánku. Starou zamčenou místnost můžeš potom v seznamu smazat.', 'Without the code nobody (not even us) can unlock the old messages. You’ll create a new room and send your partner a new invite. You can delete the old locked room from the list afterwards.')}</p>
+              <button type="button" className="btn primary" onClick={() => { setFresh(true); setTab('create'); setAskFresh(false); setError(''); }}>{t('Založit novou místnost', 'Create a new room')}</button>
+              <button type="button" className="link-btn" onClick={() => setAskFresh(false)}>{t('Zpět, kód najdu', 'Back, I’ll find the code')}</button>
+            </div>
+          )}
           {invite && onDropInvite && <button type="button" className="link-btn" onClick={onDropInvite}>{t('Pozvánku nechci použít', 'Don’t use this invite')}</button>}
         </form>
       )}
