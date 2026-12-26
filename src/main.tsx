@@ -6,8 +6,6 @@ import { registerSW } from './lib/push';
 import './lib/install';
 import { precacheStickers } from './lib/precache';
 import { installGlobalHaptics, primeAudio } from './lib/feedback';
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/manrope/wght.css';
 import './styles.css';
 
