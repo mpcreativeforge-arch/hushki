@@ -13,11 +13,12 @@ body {
   color: var(--cream); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
 }
 a { color: var(--coral-soft); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 .5em; }
+h3 { font-weight: 700; letter-spacing: -0.015em; }
 h1 { font-size: clamp(38px, 9vw, 64px); }
 h2 { font-size: clamp(28px, 6vw, 40px); text-align: center; margin-bottom: 28px; }
 h3 { font-size: 22px; }
-em { font-style: italic; color: var(--coral-soft); }
+em { font-style: normal; color: var(--coral-soft); }
 img { max-width: 100%; }
 
 .lp { min-height: 100vh; display: flex; flex-direction: column; }
@@ -79,7 +80,7 @@ img { max-width: 100%; }
 .lp-plan ul { padding-left: 20px; margin: 12px 0 0; color: var(--cream-dim); }
 .lp-plan li { margin-bottom: 6px; }
 .lp-plan.pro { border-color: var(--coral); box-shadow: 0 0 40px rgba(180, 140, 245, .18); }
-.lp-price { font: 400 34px var(--serif); margin: 0; }
+.lp-price { font: 800 34px var(--sans); letter-spacing: -0.03em; margin: 0; }
 .lp-price small { font: 400 15px var(--sans); color: var(--muted); }
 .lp-price-alt { color: var(--muted); margin: 2px 0 0; font-size: 14px; }
 
@@ -90,7 +91,7 @@ img { max-width: 100%; }
 }
 .lp-story { max-width: 40em; font-size: 17px; }
 .lp-story p { margin: 0 0 14px; }
-.lp-sign { font: italic 400 20px var(--serif); color: var(--coral-soft); }
+.lp-sign { font: 700 17px var(--sans); color: var(--coral-soft); }
 .lp-reviews { margin-top: 28px; text-align: center; }
 
 .lp-post-card { display: block; text-decoration: none; color: var(--cream); transition: border-color .15s; }
