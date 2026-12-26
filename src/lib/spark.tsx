@@ -1,6 +1,7 @@
 // Jiskra: ikona „nažhavenosti“ místnosti. Bez zprávy postupně chladne, po 72 h přijde připomínka.
 import { type Gender } from './backend';
 import { t } from './i18n';
+import { Icon } from '../components/Icons';
 
 export const SPARK_MS = 72 * 3600_000;
 export type SparkLevel = 'hot' | 'warm' | 'cool' | 'cold';
@@ -26,5 +27,5 @@ export const sparkText = (reader: Gender) =>
   t(`Kde seš? Dlouho jsi nic ${reader === 'zena' ? 'nenapsala' : 'nenapsal'}.`, 'Where are you? You haven’t written in a while.');
 
 export function SparkIcon({ level }: { level: SparkLevel }) {
-  return <span className={'spark spark-' + level} role="img" aria-label={sparkTitle(level)} title={sparkTitle(level)}>{level === 'cold' ? '🪵' : '🔥'}</span>;
+  return <span className={'spark spark-' + level} role="img" aria-label={sparkTitle(level)} title={sparkTitle(level)}><Icon name={level === 'cold' ? 'snow' : 'flame'} /></span>;
 }

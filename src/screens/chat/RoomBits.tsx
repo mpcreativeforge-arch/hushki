@@ -7,6 +7,7 @@ import { sparkText } from '../../lib/spark';
 
 
 import type { Decoded } from './Bubble';
+import { Icon } from '../../components/Icons';
 
 // --- Systémové hlášky ze starší verze (ruční smazání místnosti) ---------------
 
@@ -31,12 +32,12 @@ export function SystemNote({ m, mine, me, pair, partner }: { m: Decoded; mine: b
     : `${who}${verb(g, mine ? 'Nastavil' : 'nastavil')}${mine ? ' jsi' : ''} smazání místnosti za ${label}.`;
   if (isEn()) text = seconds === null ? `${mine ? 'You' : partner} turned off automatic room deletion.` : `${mine ? 'You' : partner} set the room to delete in ${seconds % 86400 === 0 ? `${seconds / 86400} days` : `${Math.round(seconds / 3600)} h`}.`;
   text = text.charAt(0).toUpperCase() + text.slice(1);
-  return <div className="sys-note">⏳ {text} <span className="sys-time">{when(m.created_at)}</span></div>;
+  return <div className="sys-note"><Icon name="hourglass" /> {text} <span className="sys-time">{when(m.created_at)}</span></div>;
 }
 
 /** Zpráva od Jiskry po 72 h bez zprávy. */
 export function SparkNote({ me, at }: { me: User; at?: string }) {
-  return <div className="sys-note spark-note">✨ <b>{t('Jiskra', 'Spark')}:</b> {sparkText(me.gender)}{at && <span className="sys-time"> {when(at)}</span>}</div>;
+  return <div className="sys-note spark-note"><Icon name="sparkle" /> <b>{t('Jiskra', 'Spark')}:</b> {sparkText(me.gender)}{at && <span className="sys-time"> {when(at)}</span>}</div>;
 }
 
 /** Pozvánka znovu (prázdná místnost čekající na partnera). */
@@ -50,7 +51,7 @@ export function InviteAgain({ getCode }: { getCode: () => Promise<string | null>
   };
   return (
     <div style={{ marginTop: 14 }}>
-      <button className="btn primary" style={{ width: 'auto', padding: '12px 22px' }} onClick={go}>💌 {t('Poslat pozvánku znovu', 'Send the invite again')}</button>
+      <button className="btn primary" style={{ width: 'auto', padding: '12px 22px' }} onClick={go}><Icon name="heartmail" /> {t('Poslat pozvánku znovu', 'Send the invite again')}</button>
       {note && <p className="small muted" style={{ marginTop: 8 }}>{note}</p>}
     </div>
   );
@@ -77,7 +78,7 @@ export function RoomCode({ getCode }: { getCode: () => Promise<string | null> })
       {code ? (
         <>
           <div className="row between"><span>{t('Kód místnosti', 'Room code')}</span>
-            <span className="row" style={{ gap: 6 }}><button className="chip" onClick={() => shareInvite(code)}>💌 {t('Pozvat', 'Invite')}</button><button className="chip" onClick={copy}>{note || t('Zkopírovat', 'Copy')}</button></span>
+            <span className="row" style={{ gap: 6 }}><button className="chip" onClick={() => shareInvite(code)}><Icon name="heartmail" /> {t('Pozvat', 'Invite')}</button><button className="chip" onClick={copy}>{note || t('Zkopírovat', 'Copy')}</button></span>
           </div>
           <div className="pair-code" style={{ margin: '12px 0 6px' }}>{code}</div>
           <p className="small muted" style={{ margin: 0 }}>{t('Kód je klíč k vašim vzkazům. Pošli ho jen partnerovi a schovej si ho pro nový telefon.', 'The code is the key to your messages. Send it only to your partner and keep it for a new phone.')}</p>

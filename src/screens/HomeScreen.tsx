@@ -10,6 +10,7 @@ import { plural, t } from '../lib/i18n';
 import { heShe } from '../data/stickers';
 import { setBadge } from '../lib/badge';
 import { lastActivity, sparkLevel, SparkIcon } from '../lib/spark';
+import { Icon } from '../components/Icons';
 
 interface Props {
   user: User; pairs: Pair[]; keys: Record<string, CryptoKey>;
@@ -103,7 +104,7 @@ export function HomeScreen({ user, pairs, keys, onOpen, onLeave, onAdd, onSettin
             <button className={'room' + (unread ? ' unread' : '')} onClick={() => onOpen(p)}>
               <Envelope size={46} open={!unread} sparks={!!unread} />
               <div className="room-body">
-                <div className="room-name">{p.user_b ? nameOf(p, pairs) : t('Nová místnost', 'New room')}{locked ? ' 🔒' : ''} {spark && <SparkIcon level={spark} />}</div>
+                <div className="room-name">{p.user_b ? nameOf(p, pairs) : t('Nová místnost', 'New room')}{locked && <> <Icon name="lock" label={t('Zamčeno', 'Locked')} /></>} {spark && <SparkIcon level={spark} />}</div>
                 <div className="room-sub">{sub}</div>
               </div>
               {unread > 0 && <span className="room-badge">{unread}</span>}

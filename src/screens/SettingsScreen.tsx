@@ -14,6 +14,7 @@ import { isPremium } from '../lib/premium';
 import { beginPayment } from '../lib/session';
 import { PremiumSheet } from '../components/PremiumSheet';
 import { isEn, t } from '../lib/i18n';
+import { Icon } from '../components/Icons';
 
 interface Props {
   user: User; flags: Record<string, boolean>;
@@ -97,14 +98,14 @@ export function SettingsScreen({ user, flags, onBack, onUser, onChangePin, onLog
       <section className="settings-group">
         <h2>{t('Profil', 'Profile')}</h2>
         <div className="settings-item"><span>{t('Jsem', 'I am')}<br /><span className="small muted">{t('Volba je trvalá', 'This choice is permanent')}</span></span><b className="he-she-tag">{heShe(user.gender)}</b></div>
-        <div className="settings-item"><span>✨ {t('Jiskra', 'Spark')}<br /><span className="small muted">{t('Připomínka po 3 dnech bez zprávy', 'A nudge after 3 days without a message')}</span></span>
+        <div className="settings-item"><span><Icon name="sparkle" /> {t('Jiskra', 'Spark')}<br /><span className="small muted">{t('Připomínka po 3 dnech bez zprávy', 'A nudge after 3 days without a message')}</span></span>
           <button className={'chip' + (spark ? ' on' : '')} onClick={toggleSpark}>{spark ? t('Zapnuto', 'On') : t('Vypnuto', 'Off')}</button>
         </div>
         {sparkMsg && <p className="small muted" style={{ marginTop: 8 }}>{sparkMsg}</p>}
       </section>
 
       <section className="settings-group">
-        <h2>Hushki Premium 👑</h2>
+        <h2>Hushki Premium <Icon name="crown" /></h2>
         {premium ? (
           <div className="settings-item">
             <span>{t('Aktivní do', 'Active until')} {new Date(user.premiumUntil!).toLocaleDateString(isEn() ? 'en-GB' : 'cs-CZ')}</span>
@@ -149,10 +150,10 @@ export function SettingsScreen({ user, flags, onBack, onUser, onChangePin, onLog
         </button>
         {exportMsg && <p className="small muted" style={{ margin: '6px 0 0' }}>{exportMsg}</p>}
         <a className="settings-item menu-link" href={`mailto:${INFO_EMAIL}?subject=${encodeURIComponent(isEn() ? 'Hushki – personal data request' : 'Hushki – žádost k osobním údajům')}`}>
-          <span>{t('Žádost k osobním údajům', 'Personal data request')}<br /><span className="small muted">{INFO_EMAIL}</span></span><span aria-hidden>✉</span>
+          <span>{t('Žádost k osobním údajům', 'Personal data request')}<br /><span className="small muted">{INFO_EMAIL}</span></span><Icon name="mail" />
         </a>
         <a className="settings-item menu-link" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(isEn() ? 'Hushki – support' : 'Hushki – podpora')}`}>
-          <span>{t('Podpora', 'Support')}<br /><span className="small muted">{SUPPORT_EMAIL}</span></span><span aria-hidden>✉</span>
+          <span>{t('Podpora', 'Support')}<br /><span className="small muted">{SUPPORT_EMAIL}</span></span><Icon name="mail" />
         </a>
       </section>
 

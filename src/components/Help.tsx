@@ -1,10 +1,10 @@
 import { Sheet } from './Sheet';
-import { HelpIcon } from './HelpIcons';
+import { HelpIcon, type IconName } from './Icons';
 import { t } from '../lib/i18n';
 import { SUPPORT_EMAIL } from '../data/privacy';
 import { CreditLine } from './About';
 
-const SECTIONS = (): { icon: string; title: string; body: string }[] => [
+const SECTIONS = (): { icon: IconName; title: string; body: string }[] => [
   {
     icon: 'key', title: t('Jak začít', 'Getting started'),
     body: t(
@@ -15,8 +15,8 @@ const SECTIONS = (): { icon: string; title: string; body: string }[] => [
   {
     icon: 'paw', title: t('Samolepky a záložky', 'Stickers and tabs'),
     body: t(
-      'Píše se jen samolepkami. Dole vybereš záložku (Pokec, Domluva, Ocenění, Dárky, Hushki pikant) a ťuknutím na samolepku ji hned pošleš. Knížka 📖 vlevo otevře Legendu, hodiny 🕘 vedle ní naposledy použité. Přetažením vzkazu doprava na něj odpovíš, podržením svého vzkazu ho smažeš u obou.',
-      'You chat with stickers only. Pick a tab at the bottom (Chat, Plans, Praise, Gifts, Hushki spicy) and tap a sticker to send it right away. The book 📖 on the left opens the Legend, the clock 🕘 next to it shows recently used ones. Swipe a message to the right to reply, press and hold your own message to delete it for both of you.',
+      'Píše se jen samolepkami. Dole vybereš záložku (Pokec, Domluva, Ocenění, Dárky, Hushki pikant) a ťuknutím na samolepku ji hned pošleš. Knížka vlevo otevře Legendu, hodiny vedle ní naposledy použité. Přetažením vzkazu doprava na něj odpovíš, podržením svého vzkazu ho smažeš u obou.',
+      'You chat with stickers only. Pick a tab at the bottom (Chat, Plans, Praise, Gifts, Hushki spicy) and tap a sticker to send it right away. The book on the left opens the Legend, the clock next to it shows recently used ones. Swipe a message to the right to reply, press and hold your own message to delete it for both of you.',
     ),
   },
   {
@@ -36,8 +36,8 @@ const SECTIONS = (): { icon: string; title: string; body: string }[] => [
   {
     icon: 'book', title: t('Legenda', 'Legend'),
     body: t(
-      'Knížka 📖 dole vedle hodin otevře Legendu. V „Přijatých“ jsou tajná přání, která ti partner poslal: začátek popisu je vidět vždy, zbytek odemkne heslo od partnera. V „Moje“ je tvoje vlastní sada, kterou partner nevidí. Zdarma si v ní upravíš 2 přání, s Premium kolik chceš, a partner nepozná, co je upravené.',
-      'The book 📖 at the bottom next to the clock opens the Legend. “Received” holds the secret wishes your partner sent you: the start of each description is always visible, the rest unlocks with your partner’s password. “Mine” is your own set, which your partner can’t see. You can edit 2 wishes for free, as many as you like with Premium, and your partner can’t tell what was edited.',
+      'Knížka dole vedle hodin otevře Legendu. V „Přijatých“ jsou tajná přání, která ti partner poslal: začátek popisu je vidět vždy, zbytek odemkne heslo od partnera. V „Moje“ je tvoje vlastní sada, kterou partner nevidí. Zdarma si v ní upravíš 2 přání, s Premium kolik chceš, a partner nepozná, co je upravené.',
+      'The book at the bottom next to the clock opens the Legend. “Received” holds the secret wishes your partner sent you: the start of each description is always visible, the rest unlocks with your partner’s password. “Mine” is your own set, which your partner can’t see. You can edit 2 wishes for free, as many as you like with Premium, and your partner can’t tell what was edited.',
     ),
   },
   {
