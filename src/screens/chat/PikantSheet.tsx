@@ -7,6 +7,7 @@ import { t } from '../../lib/i18n';
 import { applyEdit, useRoomLegend } from '../../lib/roomLegend';
 
 import { StickerImg } from './Bubble';
+import { Icon } from '../../components/Icons';
 
 /**
  * Odeslání pikantního čísla. Heslo se volí jednou pro místnost a pak se jen předvyplní;
@@ -32,7 +33,7 @@ export function PikantSheet({ n, dice, busy, roomPin, sex, onSend, onReroll, onC
       {item && (
         <div className="peek">
           {peek ? <p className="small" style={{ margin: 0 }}>{item.body}</p>
-            : <button className="link-btn small" onClick={() => setPeek(true)}>👁 {t('Co partner uvidí po odemčení', 'What your partner sees once unlocked')}</button>}
+            : <button className="link-btn small" onClick={() => setPeek(true)}><Icon name="eye" /> {t('Co partner uvidí po odemčení', 'What your partner sees once unlocked')}</button>}
         </div>
       )}
       {change ? (
@@ -50,7 +51,7 @@ export function PikantSheet({ n, dice, busy, roomPin, sex, onSend, onReroll, onC
           <button className="btn ghost small" onClick={() => setChange(true)}>{t('Změnit heslo', 'Change password')}</button>
         </div>
       )}
-      <button className="btn ghost small" style={{ width: '100%' }} onClick={onReroll}>🎲 {dice ? t('Hodit znovu', 'Roll again') : t('Hodit kostkou', 'Roll the dice')}</button>
+      <button className="btn ghost small" style={{ width: '100%' }} onClick={onReroll}><Icon name="dice" /> {dice ? t('Hodit znovu', 'Roll again') : t('Hodit kostkou', 'Roll the dice')}</button>
     </Sheet>
   );
 }

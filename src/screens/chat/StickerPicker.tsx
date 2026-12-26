@@ -6,6 +6,7 @@ import { t } from '../../lib/i18n';
 import { isPremiumSticker } from '../../lib/premium';
 
 import { StickerImg } from './Bubble';
+import { Icon } from '../../components/Icons';
 
 type Tab = TabId | 'recent';
 
@@ -31,14 +32,14 @@ export function StickerPicker({ user, recent, disabled, onPick, onDice, onLegend
     <div className={disabled ? 'picker-off' : ''}>
       <div className="picker-tabs" role="tablist">
         <button className="chip legend-chip" aria-label={t('Legenda', 'Legend') + (lockedCount ? ` (${lockedCount} ${t('zamčeno', 'locked')})` : '')} onClick={onLegend}>
-          📖{lockedCount > 0 && <b className="icon-badge" aria-hidden>{lockedCount}</b>}
+          <Icon name="book" />{lockedCount > 0 && <b className="icon-badge" aria-hidden>{lockedCount}</b>}
         </button>
         {recentList.length > 0 && (
-          <button role="tab" aria-selected={cur === 'recent'} aria-label={t('Naposledy použité', 'Recently used')} className={'chip' + (cur === 'recent' ? ' on' : '')} onClick={() => choose('recent')}>🕘</button>
+          <button role="tab" aria-selected={cur === 'recent'} aria-label={t('Naposledy použité', 'Recently used')} className={'chip' + (cur === 'recent' ? ' on' : '')} onClick={() => choose('recent')}><Icon name="clock" /></button>
         )}
         {tabs.map((x) => (
           <button key={x.id} role="tab" aria-selected={cur === x.id} className={'chip' + (cur === x.id ? ' on' : '')} onClick={() => choose(x.id)}>
-            {tabTitle(x.id)}{x.id === 'pikant' ? ' 🌶' : ''}
+            {tabTitle(x.id)}{x.id === 'pikant' && <> <Icon name="chili" /></>}
           </button>
         ))}
       </div>
@@ -46,10 +47,10 @@ export function StickerPicker({ user, recent, disabled, onPick, onDice, onLegend
         {cur === 'pikant' ? (
           <>
             <button className="sticker-btn dice-btn" aria-label={t('Hod kostkou', 'Roll the dice')} disabled={disabled} onClick={onDice}>
-              <span className="dice">🎲</span><span className="small">{t('Kostka', 'Dice')}</span>
+              <span className="dice"><Icon name="dice" /></span><span className="small">{t('Kostka', 'Dice')}</span>
             </button>
             <button className="sticker-btn dice-btn" aria-label={t('Otevřít Legendu', 'Open the Legend')} onClick={onLegend}>
-              <span className="dice">📖</span><span className="small">{t('Legenda', 'Legend')}</span>
+              <span className="dice"><Icon name="book" /></span><span className="small">{t('Legenda', 'Legend')}</span>
             </button>
           </>
         ) : null}

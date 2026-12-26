@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactElement } from '
 import { getLang, t, useLang } from '../lib/i18n';
 import { AuthorPhotoEditor } from './AuthorPhoto';
 import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, firstImage, IMG_RE, login, logout, resetPassword, savePost, uploadImage, type Draft, type Post } from './blog';
+import { Icon } from '../components/Icons';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -221,10 +222,10 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
           </div>
         )}
         <label className="lp-btn ghost lp-upload">
-          {uploading ? t('Nahrávám…', 'Uploading…') : t('🖼️ Přidat obrázek', '🖼️ Add image')}
+          {uploading ? t('Nahrávám…', 'Uploading…') : <><Icon name="image" /> {t('Přidat obrázek', 'Add image')}</>}
           <input type="file" accept="image/*" hidden disabled={uploading} onChange={(e) => { addImage(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
-        <button type="button" className="lp-btn ghost lp-upload" onClick={addLink}>{t('🔗 Přidat odkaz', '🔗 Add link')}</button>
+        <button type="button" className="lp-btn ghost lp-upload" onClick={addLink}><Icon name="link" /> {t('Přidat odkaz', 'Add link')}</button>
         {msg && <p className="lp-err">{msg}</p>}
         <div className="lp-row">
           <label className="lp-inline">{t('Jazyk', 'Language')}

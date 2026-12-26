@@ -183,3 +183,5 @@ img { max-width: 100%; }
 }
 @keyframes lp-away { to { opacity: 0; transform: translateY(-40px) scale(.96); } }
 @keyframes lp-rise { from { opacity: 0; transform: translateY(48px) scale(.96); } }
+
+.ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex: none; }

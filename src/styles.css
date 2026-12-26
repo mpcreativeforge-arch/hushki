@@ -661,10 +661,10 @@ a.settings-item { color: inherit; text-decoration: none; }
 .who-tag { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--muted); opacity: .8; margin: 0 6px 2px; line-height: 1.2; }
 .sticker-word { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
 .sticker-word b { color: var(--cream); line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; letter-spacing: .03em; }
-.spark { display: inline-block; font-size: .9em; transition: filter .3s, opacity .3s; }
-.spark-warm { filter: saturate(.75); }
-.spark-cool { filter: saturate(.3) brightness(.9); opacity: .75; }
-.spark-cold { filter: grayscale(1); opacity: .6; }
+.spark { display: inline-block; font-size: .9em; color: var(--coral); transition: color .3s, opacity .3s; }
+.spark-warm { opacity: .85; }
+.spark-cool { color: var(--coral-soft); opacity: .7; }
+.spark-cold { color: var(--muted); opacity: .7; }
 .spark-note { color: var(--coral-soft); }
 
 /* Citace odpovědi s náhledem samolepky */
@@ -678,3 +678,6 @@ a.settings-item { color: inherit; text-decoration: none; }
 .room-row .room-del:hover { opacity: 1; }
 .room-row .room-badge { margin-right: 4px; }
 .room-confirm { margin-top: 6px; }
+
+/* Čárové ikony rozhraní (components/Icons.tsx) */
+.ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex: none; }

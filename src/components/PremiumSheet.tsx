@@ -6,6 +6,7 @@ import { t } from '../lib/i18n';
 import { PRICE_MONTH, PRICE_YEAR } from '../lib/premium';
 import { StickerImg } from '../screens/chat/Bubble';
 import { feedback } from '../lib/feedback';
+import { Icon } from './Icons';
 
 /** Nabídka Hushki Premium. Platba proběhne na stránce Stripe, po návratu se Premium odemkne samo. */
 export function PremiumSheet({ lead, onClose, onDemoDone }: { lead?: string; onClose: () => void; onDemoDone?: () => void }) {
@@ -28,7 +29,7 @@ export function PremiumSheet({ lead, onClose, onDemoDone }: { lead?: string; onC
         <div className="premium-preview" aria-hidden>
           {['o31', 's34', 'g31', 'p21'].map((id) => <StickerImg key={id} id={id} size={56} />)}
         </div>
-        <h2 style={{ margin: '10px 0 4px' }}>Hushki Premium 👑</h2>
+        <h2 style={{ margin: '10px 0 4px' }}>Hushki Premium <Icon name="crown" /></h2>
         {lead && <p style={{ margin: '0 0 6px' }}><b>{lead}</b></p>}
         <p className="small muted" style={{ marginTop: 0 }}>
           {t('Prémiové samolepky v každé záložce, pikantní čísla 21–35, kostka se všemi čísly a úpravy libovolného počtu tajných přání. Jedno předplatné platí pro vás oba ve vašich místnostech. Nové samolepky průběžně přibývají.',

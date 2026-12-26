@@ -4,6 +4,7 @@ import { backend, BackendError, type Pair } from '../lib/backend';
 import { t } from '../lib/i18n';
 import { clearInvite, shareInvite } from '../lib/invite';
 import { derivePairKey, generatePairCode, inviteHash, isValidCode, keyCheck, normalizeCode } from '../lib/crypto';
+import { Icon } from '../components/Icons';
 
 interface Props {
   mode: 'first' | 'add' | 'restore';
@@ -87,11 +88,11 @@ export function PairScreen({ mode, existing, known, onPaired, onLogout, onBack, 
         <div className="topbar"><Brand /></div>
         <h1>{t('Pozvi ', 'Invite ')}<em>{t('partnera', 'your partner')}</em></h1>
         <p className="muted">{t('Pošli mu pozvánku. Ťukne na odkaz, zaregistruje se a budete spojení. Nic nemusí opisovat.', 'Send them the invite. They tap the link, sign up and you’re connected. Nothing to type.')}</p>
-        <button className="btn primary" style={{ margin: '14px 0 6px' }} onClick={share}>💌 {t('Poslat pozvánku partnerovi', 'Send the invite to your partner')}</button>
+        <button className="btn primary" style={{ margin: '14px 0 6px' }} onClick={share}><Icon name="heartmail" /> {t('Poslat pozvánku partnerovi', 'Send the invite to your partner')}</button>
         {shareNote && <p className="small muted center" style={{ margin: '4px 0 0' }}>{shareNote}</p>}
         <p className="small muted" style={{ margin: '18px 0 6px' }}>{t('Nebo mu nadiktuj kód, zadá ho přes „Mám kód“:', 'Or read out the code, they enter it via “I have a code”:')}</p>
         <div className="pair-code" style={{ margin: '0 0 8px' }}>{created.code}</div>
-        <button className="btn ghost small" style={{ marginBottom: 14 }} onClick={copyCode}>📋 {copied ? t('Kód zkopírován', 'Code copied') : t('Zkopírovat kód (ulož si ho)', 'Copy code (save it)')}</button>
+        <button className="btn ghost small" style={{ marginBottom: 14 }} onClick={copyCode}><Icon name="copy" /> {copied ? t('Kód zkopírován', 'Code copied') : t('Zkopírovat kód (ulož si ho)', 'Copy code (save it)')}</button>
         <div className="notice" style={{ marginBottom: 18 }}>
           {t('Kód si někam bezpečně ulož. Je to zároveň klíč k vašim vzkazům. Bez něj je na novém telefonu neotevřeš a nikdo (ani my) ho neumí obnovit.', 'Store the code somewhere safe. It is also the key to your messages. Without it you can’t open them on a new phone and nobody (not even us) can recover it.')}
         </div>

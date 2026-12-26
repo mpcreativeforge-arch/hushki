@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { diceRollSound, haptic } from '../lib/feedback';
 import { t } from '../lib/i18n';
+import { Icon } from './Icons';
 
 // Dvacetistěnná kostka (D20) v samostatném okně. Ťuknutím se roztočí a padne pikantní číslo.
 
@@ -94,12 +95,12 @@ export function DiceOverlay({ max = 20, prev, onResult, onClose, actionLabel, se
         <D20Svg value={face} size={210} />
       </button>
       <p className="dice-hint" aria-live="polite">
-        {state === 'idle' && (wish ? t(`🤫 Padne ${wish}. Ťukni na kostku`, `🤫 It will land on ${wish}. Tap the dice`) : t('Ťukni na kostku a hoď', 'Tap the dice to roll'))}
+        {state === 'idle' && (wish ? t(`Padne ${wish}. Ťukni na kostku`, `It will land on ${wish}. Tap the dice`) : t('Ťukni na kostku a hoď', 'Tap the dice to roll'))}
         {state === 'rolling' && t('Kostka se točí…', 'Rolling…')}
         {state === 'done' && <b className="dice-result">{result.current}</b>}
       </p>
       {secret && state !== 'rolling' && !picking && (
-        <button className="dice-wish" onClick={() => setPicking(true)}>🤫 {t('Tajné přání', 'Secret wish')}</button>
+        <button className="dice-wish" onClick={() => setPicking(true)}><Icon name="lock" /> {t('Tajné přání', 'Secret wish')}</button>
       )}
       {picking && (
         <div className="dice-wish-pick" role="group" aria-label={t('Vyber číslo, které padne', 'Pick the number that will land')}>
@@ -115,7 +116,7 @@ export function DiceOverlay({ max = 20, prev, onResult, onClose, actionLabel, se
         <div className="dice-actions">
           <button className="btn primary" onClick={() => onResult(result.current)}>{actionLabel}</button>
           {alt && <button className="btn ghost" onClick={() => alt.onClick(result.current)}>{alt.label}</button>}
-          <button className="btn ghost" onClick={roll}>🎲 {t('Hodit znovu', 'Roll again')}</button>
+          <button className="btn ghost" onClick={roll}><Icon name="dice" /> {t('Hodit znovu', 'Roll again')}</button>
         </div>
       )}
     </div>

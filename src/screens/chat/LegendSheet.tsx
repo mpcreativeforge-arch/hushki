@@ -11,6 +11,7 @@ import { t } from '../../lib/i18n';
 import { StickerImg } from './Bubble';
 import { LegendEditor } from './LegendEditor';
 import { FREE_EDITS, applyEdit, useRoomLegend, type LegendEdit } from '../../lib/roomLegend';
+import { Icon } from '../../components/Icons';
 
 /** Zamčená část popisu: písmena se nahradí jinými, aby nešla přečíst ani ze zdrojového kódu stránky. */
 function scramble(t: string) {
@@ -91,7 +92,7 @@ export function LegendSheet({ start, locks, wishes, unlocked, onPin, sex, mySex,
     <Sheet onClose={onClose}>
       <div className="row between" style={{ marginBottom: 6 }}>
         <h2 style={{ margin: 0 }}>{t('Legenda', 'Legend')}</h2>
-        <button className="chip" onClick={() => onDice(focus ?? undefined)}>🎲 {t('Kostka', 'Dice')}</button>
+        <button className="chip" onClick={() => onDice(focus ?? undefined)}><Icon name="dice" /> {t('Kostka', 'Dice')}</button>
       </div>
       {howto && (
         <div className="notice howto">
@@ -99,14 +100,14 @@ export function LegendSheet({ start, locks, wishes, unlocked, onPin, sex, mySex,
           <ol className="small">
             <li>{t('Každý z vás má vlastní sadu tajných přání 1–35. Tu partnerovu neznáš a on nezná tvoji.', 'Each of you has your own set of secret wishes 1–35. You don’t know your partner’s and they don’t know yours.')}</li>
             <li>{t('V „Přijatých“ si přečteš čísla, která ti partner poslal. Konec popisu odemkne heslo, které ti prozradí.', 'In “Received” you read the numbers your partner sent you. The end of the description unlocks with the password they tell you.')}</li>
-            <li>{t('V „Moje“ je tvoje sada. Tužkou ✎ si přání přepíšeš po svém, partner nepozná, že je upravené.', '“Mine” is your own set. With the pencil ✎ you rewrite a wish your own way, and your partner can’t tell it was edited.')}</li>
+            <li>{t('V „Moje“ je tvoje sada. Tužkou si přání přepíšeš po svém, partner nepozná, že je upravené.', '“Mine” is your own set. With the pencil you rewrite a wish your own way, and your partner can’t tell it was edited.')}</li>
           </ol>
           <button className="btn ghost small" onClick={closeHowto}>{t('Rozumím', 'Got it')}</button>
         </div>
       )}
       <div className="chips legend-filter" role="tablist" aria-label={t('Sada přání', 'Set of wishes')}>
         <button role="tab" aria-selected={tab === 'got'} className={'chip' + (tab === 'got' ? ' on' : '')} onClick={() => setTab('got')}>
-          {t('Přijaté', 'Received')}{gotLocked.length ? ` · 🔒${gotLocked.length}` : ''}
+          {t('Přijaté', 'Received')}{gotLocked.length > 0 && <> · <Icon name="lock" />{gotLocked.length}</>}
         </button>
         <button role="tab" aria-selected={tab === 'mine'} className={'chip' + (tab === 'mine' ? ' on' : '')} onClick={() => setTab('mine')}>{t('Moje', 'Mine')}</button>
       </div>
@@ -120,13 +121,13 @@ export function LegendSheet({ start, locks, wishes, unlocked, onPin, sex, mySex,
           </div>
           {locks.size > 0 && (
             <div className="chips legend-filter" role="radiogroup" aria-label={t('Zobrazit', 'Show')}>
-              {([['got', t('Poslané mi', 'Sent to me') + (gotLocked.length ? ` · 🔒${gotLocked.length}` : '')], ['open', t('Odemčené', 'Unlocked') + ` (${unlocked.filter((n) => locks.has(n)).length})`]] as [Filter, string][]).map(([k, label]) => (
+              {([['got', t('Poslané mi', 'Sent to me') + (gotLocked.length ? ` · ${gotLocked.length} ${t('zamčeno', 'locked')}` : '')], ['open', t('Odemčené', 'Unlocked') + ` (${unlocked.filter((n) => locks.has(n)).length})`]] as [Filter, string][]).map(([k, label]) => (
                 <button key={k} role="radio" aria-checked={filter === k} className={'chip' + (filter === k ? ' on' : '')} onClick={() => setFilter(k)}>{label}</button>
               ))}
             </div>
           )}
           {gotLocked.length > 0 && (
-            <button className="btn primary small" style={{ width: '100%', marginBottom: 10 }} onClick={() => setPinFor(gotLocked[0])}>🔒 {t('Zadat heslo od partnera', 'Enter your partner’s password')}</button>
+            <button className="btn primary small" style={{ width: '100%', marginBottom: 10 }} onClick={() => setPinFor(gotLocked[0])}><Icon name="lock" /> {t('Zadat heslo od partnera', 'Enter your partner’s password')}</button>
           )}
           {!locks.size && <p className="small muted center">{t('Partner ti zatím žádné tajné přání neposlal. Zvýrazněná čísla tu uvidíš, až nějaké pošle.', 'Your partner hasn’t sent you a secret wish yet. Numbers light up here once they do.')}</p>}
           {received.map((n) => {
@@ -141,7 +142,7 @@ export function LegendSheet({ start, locks, wishes, unlocked, onPin, sex, mySex,
                   {open ? <p>{w.body}</p> : (
                     <>
                       <p>{w.body.slice(0, cut)}<span className="blurred" aria-hidden> {scramble(w.body.slice(cut))}</span></p>
-                      <button className="chip lock" onClick={() => setPinFor(n)}>🔒 {t('Zadat heslo', 'Enter password')}</button>
+                      <button className="chip lock" onClick={() => setPinFor(n)}><Icon name="lock" /> {t('Zadat heslo', 'Enter password')}</button>
                     </>
                   )}
                 </div>
@@ -168,7 +169,7 @@ export function LegendSheet({ start, locks, wishes, unlocked, onPin, sex, mySex,
                 <div className="row" style={{ gap: 6, alignItems: 'flex-start' }}>
                   {/* štítek „upraveno“ vidím jen já ve své sadě, partnerovi nikdy */}
                   <b>{it.n}. {it.title}{edits[it.n] ? <span className="small muted"> · {t('upraveno', 'edited')}</span> : null}</b>
-                  <button className="chip legend-edit-btn" aria-label={t('Upravit přání', 'Edit wish') + ' ' + it.n} onClick={() => edit(it.n)}>✎</button>
+                  <button className="chip legend-edit-btn" aria-label={t('Upravit přání', 'Edit wish') + ' ' + it.n} onClick={() => edit(it.n)}><Icon name="pencil" /></button>
                 </div>
                 <p>{it.body}</p>
               </div>

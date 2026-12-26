@@ -5,6 +5,7 @@ import { backend, BackendError } from '../lib/backend';
 import { Intro, introSeen } from '../components/Intro';
 import { LangSwitch } from '../components/LangSwitch';
 import { t, useLang } from '../lib/i18n';
+import { Icon } from '../components/Icons';
 
 export function AuthScreen({ invited }: { invited?: boolean }) {
   const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('signup');
@@ -48,7 +49,7 @@ export function AuthScreen({ invited }: { invited?: boolean }) {
       <h1 className="center">{t('Něco jen ', 'Something just ')}<em>{t('pro vás dva', 'for the two of you')}</em>.</h1>
       <p className="muted center">{t('Vzkazy, které nikdo jiný neuvidí. Druhému z vás přijde jen nenápadné upozornění a vzkaz si otevře až po zadání svého PINu.', 'Messages nobody else will see. Your partner gets only a discreet notification and opens the message with their own PIN.')}</p>
 
-      {invited && <div className="notice center" style={{ marginTop: 8 }}>💌 {t('Partner tě zve do Hushki. Vytvoř si účet a hned budete spojení.', 'Your partner invited you to Hushki. Create an account and you’ll be connected right away.')}</div>}
+      {invited && <div className="notice center" style={{ marginTop: 8 }}><Icon name="heartmail" /> {t('Partner tě zve do Hushki. Vytvoř si účet a hned budete spojení.', 'Your partner invited you to Hushki. Create an account and you’ll be connected right away.')}</div>}
       <form className="stack" onSubmit={submit} style={{ marginTop: 10 }}>
         <label className="field"><span>E-mail</span>
           <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />

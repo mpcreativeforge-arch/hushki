@@ -22,6 +22,7 @@ import { isPremium } from './lib/premium';
 import { setBadge } from './lib/badge';
 import { t, useLang } from './lib/i18n';
 import { clearInvite, takeInvite } from './lib/invite';
+import { Icon } from './components/Icons';
 
 export const PIN_LENGTH = 4;
 const AUTO_LOCK_MS = 30_000;
@@ -71,7 +72,7 @@ export function App() {
     let n = 0;
     const tick = async () => {
       const u = await refreshUser();
-      if (isPremium(u)) { toast(t('Premium je aktivní 👑', 'Premium is active 👑')); feedback('premium'); }
+      if (isPremium(u)) { toast(t('Premium je aktivní', 'Premium is active')); feedback('premium'); }
       else if (++n < 10) setTimeout(tick, 3000);
     };
     setTimeout(tick, 1500);
@@ -377,7 +378,7 @@ export function App() {
     <>
       {backend.mode === 'demo' && <div className="demo-banner">{t('Demo režim: data zůstávají jen v tomto prohlížeči', 'Demo mode: data stays in this browser only')}</div>}
       {screen}
-      <div className="rotate-note" aria-hidden><span>📱</span>{t('Otoč zařízení na výšku', 'Please rotate your device to portrait')}</div>
+      <div className="rotate-note" aria-hidden><span><Icon name="phone" /></span>{t('Otoč zařízení na výšku', 'Please rotate your device to portrait')}</div>
       <Toaster />
       {splash && <Splash onDone={endSplash} />}
       {!needsConsent && user && user.gender !== 'muz' && user.gender !== 'zena' && (stage.name === 'room' || stage.name === 'home') && (

@@ -8,6 +8,7 @@ import { when } from '../format';
 import { plural, t } from '../../lib/i18n';
 import { SexContext, useRoomLegend } from '../../lib/roomLegend';
 import { nativeIcon } from '../../data/legend';
+import { Icon } from '../../components/Icons';
 
 
 export type Decoded = Message & { p: Payload | null; failed?: boolean };
@@ -94,7 +95,7 @@ export function Bubble({ m, live, mine, partner, who, pairKey, showTime, showSta
           <div className="bubble"><i>{t('Vzkaz nejde rozšifrovat.', 'This message cannot be decrypted.')}</i></div>
         ) : isSticker ? (
           <div className={'sticker-msg' + ((revealed && sealed) || live ? ' pop' : '')}>
-            {p.dice && <div className="dice-tag">🎲 {t('Padlo na kostce', 'Rolled on the dice')}</div>}
+            {p.dice && <div className="dice-tag"><Icon name="dice" /> {t('Padlo na kostce', 'Rolled on the dice')}</div>}
             <StickerImg id={p.sticker!} size={128} icon={p.wish ?? {}} />
             {p.text && <div className="bubble sticker-caption">{p.text}</div>}
           </div>
@@ -113,7 +114,7 @@ export function Bubble({ m, live, mine, partner, who, pairKey, showTime, showSta
           {onReply && <button className="chip" onClick={(e) => { e.stopPropagation(); onReply(); }}>↩ {t('Odpovědět', 'Reply')}</button>}
           {onDelete && (
             <button className={'chip' + (confirm ? ' danger' : '')} disabled={deleting} onClick={(e) => { e.stopPropagation(); del(); }}>
-              {deleting ? <span className="spinner" /> : confirm ? t('Opravdu smazat u obou?', 'Delete for both of you?') : '🗑 ' + t('Smazat', 'Delete')}
+              {deleting ? <span className="spinner" /> : confirm ? t('Opravdu smazat u obou?', 'Delete for both of you?') : <><Icon name="trash" /> {t('Smazat', 'Delete')}</>}
             </button>
           )}
         </div>

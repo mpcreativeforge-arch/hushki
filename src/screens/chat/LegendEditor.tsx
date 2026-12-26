@@ -6,6 +6,7 @@ import { Sheet } from '../../components/Sheet';
 import { t } from '../../lib/i18n';
 
 import { StickerImg } from './Bubble';
+import { Icon } from '../../components/Icons';
 
 const EMOJI = ['❤️', '🔥', '💋', '🌹', '🍷', '🥂', '🕯️', '🛁', '🛏️', '💆', '🎀', '🖤', '😈', '😏', '🫦', '🍓', '🍫', '🎁', '🌙', '⭐', '🎲', '👑', '💌', '🔒'];
 
@@ -71,8 +72,8 @@ export function LegendEditor({ item, base, edit, sex, onSave, onClose }: {
       <div className="field" style={{ marginTop: 6 }}>
         <span>{t('Ikona', 'Icon')}</span>
         <div className="chips" role="tablist">
-          <button role="tab" aria-selected={mode === 'emoji'} className={'chip' + (mode === 'emoji' ? ' on' : '')} onClick={() => setMode('emoji')}>😊 Emoji</button>
-          <button role="tab" aria-selected={mode === 'sticker'} className={'chip' + (mode === 'sticker' ? ' on' : '')} onClick={() => setMode('sticker')}>🐾 {t('Samolepka', 'Sticker')}</button>
+          <button role="tab" aria-selected={mode === 'emoji'} className={'chip' + (mode === 'emoji' ? ' on' : '')} onClick={() => setMode('emoji')}>Emoji</button>
+          <button role="tab" aria-selected={mode === 'sticker'} className={'chip' + (mode === 'sticker' ? ' on' : '')} onClick={() => setMode('sticker')}><Icon name="paw" /> {t('Samolepka', 'Sticker')}</button>
           {(icon.emoji || icon.sticker) && <button className="chip" onClick={() => setIcon({})}>↺ {t('Původní', 'Original')}</button>}
         </div>
       </div>

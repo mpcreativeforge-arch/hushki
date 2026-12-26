@@ -41,11 +41,11 @@ export async function decodePayload(key: CryptoKey, ciphertext: string, iv: stri
 }
 
 export function previewOf(p: Payload): string {
-  if (p.t === 'photo') return p.text ? `📷 ${p.text}` : '📷 ' + t('Fotka', 'Photo');
+  if (p.t === 'photo') return p.text ? p.text : t('Fotka', 'Photo');
   if (p.t === 'sticker') {
     const n = pikantNumber(p.sticker ?? '');
-    if (n) return `🌶 ${t('Číslo', 'Number')} ${n}`;
-    return p.text ? `✨ ${p.text}`.slice(0, 90) : '✨ ' + t('Samolepka', 'Sticker');
+    if (n) return `${t('Číslo', 'Number')} ${n}`;
+    return p.text ? p.text.slice(0, 90) : t('Samolepka', 'Sticker');
   }
   return (p.text ?? '').slice(0, 90);
 }
