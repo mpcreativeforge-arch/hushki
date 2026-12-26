@@ -1,6 +1,7 @@
 // Blog: náhled na hlavní stránce, seznam článků, článek a správa pro přihlášeného správce (#admin).
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from 'react';
 import { getLang, t, useLang } from '../lib/i18n';
+import { AuthorPhotoEditor } from './AuthorPhoto';
 import { blogDemo, changePassword, currentAdmin, deletePost, listPosts, firstImage, IMG_RE, login, logout, resetPassword, savePost, uploadImage, type Draft, type Post } from './blog';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -10,14 +11,15 @@ function usePosts(all = false) {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [tick, setTick] = useState(0);
   useEffect(() => { listPosts().then(setPosts).catch(() => setPosts([])); }, [tick]);
-  const shown = posts && (all ? posts : posts.filter((p) => p.published && p.lang === lang));
+  // Zveřejněné články v obou verzích; články v aktuálním jazyce jsou první.
+  const shown = posts && (all ? posts : posts.filter((p) => p.published).sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang)));
   return { posts: shown, reload: () => setTick((n) => n + 1) };
 }
 
 const Card = ({ p }: { p: Post }) => (
   <a className="lp-post-card" href={`#blog/${p.slug}`}>
     {firstImage(p.body) && <img className="lp-post-thumb" src={firstImage(p.body)} alt="" loading="lazy" />}
-    <span className="lp-note">{fmt(p.created_at)}</span>
+    <span className="lp-note">{fmt(p.created_at)}{p.lang !== getLang() && (p.lang === 'cs' ? t(' · česky', ' · in Czech') : t(' · anglicky', ' · in English'))}</span>
     <h3>{p.title}</h3>
     {p.excerpt && <p>{p.excerpt}</p>}
   </a>
@@ -254,6 +256,7 @@ function Editor({ email, onLogout }: { email: string; onLogout: () => void }) {
           </li>
         ))}
       </ul>
+      <AuthorPhotoEditor />
       {!blogDemo && (
         <form onSubmit={newPw} className="lp-form lp-pw">
           <h3>{t('Změnit heslo', 'Change password')}</h3>
